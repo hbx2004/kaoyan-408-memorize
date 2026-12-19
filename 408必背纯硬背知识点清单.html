@@ -1,0 +1,1323 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>计算机考研 408 必背「纯硬背」知识点清单（完善交互版）</title>
+<style>
+:root {
+  --paper: #F6F8FB;
+  --surface: #FFFFFF;
+  --ink: #0F172A;
+  --muted: #334155;
+  --subtle: #64748B;
+  --rule: #E2E8F0;
+  --rule-strong: #CBD5E1;
+
+  --ds: #0F766E;
+  --ds-soft: #F0FDFA;
+  --ds-border: #99F6E4;
+
+  --co: #1D4ED8;
+  --co-soft: #EFF6FF;
+  --co-border: #BFDBFE;
+
+  --os: #6D28D9;
+  --os-soft: #F5F3FF;
+  --os-border: #DDD6FE;
+
+  --cn: #B91C1C;
+  --cn-soft: #FEF2F2;
+  --cn-border: #FECACA;
+
+  --amber: #B45309;
+  --amber-soft: #FFFBEB;
+  --amber-border: #FDE68A;
+
+  --radius: 11px;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 15.5px;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "PingFang SC", "Microsoft YaHei", "Hiragino Sans GB", "Noto Sans SC", system-ui, -apple-system, sans-serif;
+  line-height: 1.72;
+  -webkit-font-smoothing: antialiased;
+}
+
+code {
+  font-family: "Cascadia Code", "Consolas", "Courier New", monospace;
+  font-size: 0.9em;
+  background: #F1F5F9;
+  border: 1px solid #E2E8F0;
+  padding: 1px 6px;
+  border-radius: 5px;
+  color: #0F172A;
+  white-space: nowrap;
+}
+
+/* Header */
+.hero {
+  background: linear-gradient(135deg, #0F172A 0%, #1E293B 58%, #312E81 100%);
+  color: #F8FAFC;
+  padding: 28px 24px 24px;
+  border-bottom: 3px solid #6366F1;
+}
+
+.hero-inner {
+  max-width: 1320px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 18px;
+}
+
+.hero-kicker {
+  font-size: 12px;
+  font-weight: 600;
+  color: #A5B4FC;
+  letter-spacing: 0.04em;
+  margin-bottom: 6px;
+}
+
+.hero h1 {
+  margin: 0 0 6px;
+  font-size: clamp(1.48rem, 2.5vw, 2.05rem);
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.hero-desc {
+  margin: 0;
+  font-size: 0.93rem;
+  color: #CBD5E1;
+  max-width: 68ch;
+}
+
+.hero-stats {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.stat-box {
+  background: rgba(255, 255, 255, 0.09);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 9px;
+  padding: 8px 14px;
+  min-width: 96px;
+}
+
+.stat-val {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #FFFFFF;
+  line-height: 1.25;
+}
+
+.stat-lbl {
+  font-size: 11px;
+  color: #CBD5E1;
+}
+
+/* Principle Notice */
+.scope-strip {
+  max-width: 1320px;
+  margin: 16px auto 0;
+  padding: 0 24px;
+}
+
+.scope-box {
+  background: var(--surface);
+  border: 1px solid var(--rule-strong);
+  border-left: 4px solid #4F46E5;
+  border-radius: var(--radius);
+  padding: 12px 18px;
+  font-size: 0.9rem;
+  color: var(--muted);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  align-items: center;
+}
+
+.scope-box strong {
+  color: #3730A3;
+  white-space: nowrap;
+}
+
+/* Toolbar */
+.toolbar-wrap {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: rgba(246, 248, 251, 0.93);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--rule);
+  margin-top: 14px;
+}
+
+.toolbar {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 10px 24px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.search-box {
+  position: relative;
+  flex: 1 1 240px;
+  max-width: 340px;
+}
+
+.search-box input {
+  width: 100%;
+  padding: 8px 32px 8px 34px;
+  border: 1px solid var(--rule-strong);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 0.88rem;
+  outline: none;
+}
+
+.search-box input:focus {
+  border-color: #4F46E5;
+  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.14);
+}
+
+.search-icon {
+  position: absolute;
+  left: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--subtle);
+  pointer-events: none;
+}
+
+.clear-btn {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  border: none;
+  background: transparent;
+  color: var(--subtle);
+  cursor: pointer;
+  font-size: 16px;
+  line-height: 1;
+  padding: 2px 5px;
+  display: none;
+}
+
+.clear-btn.visible {
+  display: block;
+}
+
+.filter-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+
+.chip {
+  border: 1px solid var(--rule-strong);
+  background: var(--surface);
+  color: var(--muted);
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.chip:hover {
+  border-color: #4F46E5;
+  color: #4F46E5;
+}
+
+.chip.active {
+  background: #4F46E5;
+  border-color: #4F46E5;
+  color: #FFFFFF;
+}
+
+.action-group {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid var(--rule-strong);
+  background: var(--surface);
+  color: var(--ink);
+  padding: 7px 13px;
+  border-radius: 8px;
+  font-size: 0.83rem;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background 0.15s ease;
+}
+
+.btn:hover {
+  background: #F1F5F9;
+}
+
+.btn-recall.active {
+  background: #7C3AED;
+  border-color: #7C3AED;
+  color: #FFFFFF;
+}
+
+.btn-print {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: #FFFFFF;
+}
+
+.btn-print:hover {
+  background: #1E293B;
+}
+
+/* Main Shell */
+.layout {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 22px 24px 56px;
+  display: grid;
+  grid-template-columns: 240px minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+
+.sidebar {
+  position: sticky;
+  top: 66px;
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  padding: 15px;
+  max-height: calc(100vh - 86px);
+  overflow-y: auto;
+}
+
+.sidebar-title {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--subtle);
+  margin: 0 0 10px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.toc-group + .toc-group {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--rule);
+}
+
+.toc-subject {
+  display: block;
+  font-size: 0.88rem;
+  font-weight: 700;
+  text-decoration: none;
+  margin-bottom: 6px;
+}
+
+.toc-ds .toc-subject { color: var(--ds); }
+.toc-co .toc-subject { color: var(--co); }
+.toc-os .toc-subject { color: var(--os); }
+.toc-cn .toc-subject { color: var(--cn); }
+
+.toc-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.toc-link {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  padding: 5px 8px;
+  border-radius: 6px;
+  text-decoration: none;
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+.toc-link:hover {
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.toc-link.active {
+  background: #EEF2FF;
+  color: #3730A3;
+  font-weight: 600;
+}
+
+.toc-num {
+  font-size: 0.74rem;
+  color: var(--subtle);
+  flex-shrink: 0;
+}
+
+/* Subject & Chapters */
+.content {
+  min-width: 0;
+}
+
+.subject-block + .subject-block {
+  margin-top: 38px;
+}
+
+.subject-banner {
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-left: 5px solid var(--co);
+  border-radius: var(--radius);
+  padding: 18px 22px;
+  margin-bottom: 20px;
+}
+
+.subject-ds .subject-banner { border-left-color: var(--ds); }
+.subject-co .subject-banner { border-left-color: var(--co); }
+.subject-os .subject-banner { border-left-color: var(--os); }
+.subject-cn .subject-banner { border-left-color: var(--cn); }
+
+.subject-badge {
+  display: inline-block;
+  font-size: 0.76rem;
+  font-weight: 700;
+  padding: 2px 10px;
+  border-radius: 999px;
+  margin-bottom: 6px;
+}
+
+.subject-ds .subject-badge { color: var(--ds); background: var(--ds-soft); }
+.subject-co .subject-badge { color: var(--co); background: var(--co-soft); }
+.subject-os .subject-badge { color: var(--os); background: var(--os-soft); }
+.subject-cn .subject-badge { color: var(--cn); background: var(--cn-soft); }
+
+.subject-title {
+  margin: 0 0 4px;
+  font-size: 1.36rem;
+  font-weight: 700;
+}
+
+.subject-sub {
+  margin: 0;
+  font-size: 0.89rem;
+  color: var(--muted);
+}
+
+.chapter {
+  margin-bottom: 26px;
+  scroll-margin-top: 74px;
+}
+
+.chapter-head {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  padding-bottom: 6px;
+  margin-bottom: 14px;
+  border-bottom: 2px solid var(--rule-strong);
+}
+
+.chapter-num {
+  font-size: 0.84rem;
+  font-weight: 700;
+}
+
+.subject-ds .chapter-num { color: var(--ds); }
+.subject-co .chapter-num { color: var(--co); }
+.subject-os .chapter-num { color: var(--os); }
+.subject-cn .chapter-num { color: var(--cn); }
+
+.chapter-title {
+  margin: 0;
+  font-size: 1.12rem;
+  font-weight: 700;
+}
+
+/* Cards */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  padding: 16px 19px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.card-wide {
+  grid-column: 1 / -1;
+}
+
+.card.hidden,
+.chapter.hidden,
+.subject-block.hidden {
+  display: none;
+}
+
+.card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+  padding-bottom: 8px;
+  border-bottom: 1px dashed var(--rule);
+}
+
+.card-title {
+  margin: 0;
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.card-tags {
+  display: flex;
+  gap: 5px;
+  flex-wrap: wrap;
+  flex-shrink: 0;
+}
+
+.tag {
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 1px 7px;
+  border-radius: 5px;
+  border: 1px solid transparent;
+  white-space: nowrap;
+}
+
+.tag-trap { color: var(--cn); background: var(--cn-soft); border-color: var(--cn-border); }
+.tag-core { color: #3730A3; background: #EEF2FF; border-color: #C7D2FE; }
+.tag-hot { color: var(--amber); background: var(--amber-soft); border-color: var(--amber-border); }
+.tag-info { color: var(--muted); background: #F1F5F9; border-color: var(--rule); }
+
+.item-list {
+  margin: 0;
+  padding-left: 19px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.item-list li {
+  color: var(--muted);
+}
+
+.item-list li strong {
+  color: var(--ink);
+}
+
+/* Blank / Highlighted constants */
+.blank {
+  color: #B91C1C;
+  font-weight: 700;
+  padding: 0 3px;
+  border-radius: 4px;
+  transition: filter 0.16s ease, background 0.16s ease;
+}
+
+body.recall-mode .blank {
+  background: #EDE9FE;
+  color: transparent;
+  text-shadow: 0 0 12px rgba(109, 40, 217, 0.38);
+  cursor: pointer;
+  user-select: none;
+  border-bottom: 1.5px dashed #7C3AED;
+}
+
+body.recall-mode .blank:hover {
+  background: #DDD6FE;
+}
+
+body.recall-mode .blank.revealed {
+  background: #FEF2F2;
+  color: #B91C1C;
+  text-shadow: none;
+  border-bottom: none;
+}
+
+.recall-banner {
+  display: none;
+  max-width: 1320px;
+  margin: 10px auto 0;
+  padding: 0 24px;
+}
+
+body.recall-mode .recall-banner {
+  display: block;
+}
+
+.recall-banner-inner {
+  background: #F5F3FF;
+  border: 1px solid #DDD6FE;
+  color: #5B21B6;
+  border-radius: 9px;
+  padding: 9px 15px;
+  font-size: 0.86rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Tables */
+.table-wrap {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.91rem;
+  line-height: 1.62;
+}
+
+th, td {
+  border: 1px solid var(--rule-strong);
+  padding: 9px 12px;
+  text-align: left;
+  vertical-align: top;
+}
+
+th {
+  background: #F1F5F9;
+  font-weight: 700;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+tr:nth-child(even) td {
+  background: #F8FAFC;
+}
+
+.card-note {
+  background: var(--cn-soft);
+  border: 1px solid var(--cn-border);
+  border-radius: 8px;
+  padding: 9px 12px;
+  font-size: 0.86rem;
+  color: #7F1D1D;
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+}
+
+.note-badge {
+  background: var(--cn);
+  color: #FFFFFF;
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 1px 7px;
+  border-radius: 4px;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.empty-state {
+  display: none;
+  text-align: center;
+  padding: 48px 20px;
+  background: var(--surface);
+  border: 1px dashed var(--rule-strong);
+  border-radius: var(--radius);
+  color: var(--muted);
+}
+
+.empty-state.visible {
+  display: block;
+}
+
+.print-footer-note {
+  margin-top: 30px;
+  text-align: center;
+  font-size: 0.82rem;
+  color: var(--subtle);
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+  .sidebar {
+    position: static;
+    max-height: none;
+  }
+  .toc-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+  .card-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Print / PDF Styles: Single-column comfortable reading, never cramped! */
+@page {
+  size: A4 portrait;
+  margin: 14mm 15mm 15mm 15mm;
+  @top-left {
+    content: "计算机考研 408 必背「纯硬背」知识点清单";
+    font-size: 8pt;
+    color: #64748B;
+    font-family: "Microsoft YaHei", sans-serif;
+  }
+  @top-right {
+    content: "DS · CO · OS · CN";
+    font-size: 8pt;
+    color: #64748B;
+    font-family: "Microsoft YaHei", sans-serif;
+  }
+  @bottom-center {
+    content: "第 " counter(page) " 页 / 共 " counter(pages) " 页";
+    font-size: 8.5pt;
+    color: #475569;
+    font-family: "Microsoft YaHei", sans-serif;
+  }
+}
+
+@page :first {
+  @top-left { content: none; }
+  @top-right { content: none; }
+}
+
+@media print {
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  html {
+    font-size: 10.6pt;
+  }
+
+  body {
+    background: #FFFFFF;
+    color: #111827;
+    line-height: 1.66;
+  }
+
+  .toolbar-wrap,
+  .sidebar,
+  .recall-banner,
+  .no-print {
+    display: none !important;
+  }
+
+  body.recall-mode .blank {
+    background: transparent !important;
+    color: #B91C1C !important;
+    text-shadow: none !important;
+    border-bottom: none !important;
+  }
+
+  .hero {
+    background: #0F172A !important;
+    padding: 15px 18px 14px;
+    border-radius: 6px;
+    margin-bottom: 10px;
+  }
+
+  .hero h1 {
+    font-size: 17pt;
+  }
+
+  .scope-strip {
+    margin: 8px 0 12px;
+    padding: 0;
+  }
+
+  .scope-box {
+    padding: 8px 12px;
+    font-size: 9pt;
+    border-radius: 5px;
+  }
+
+  .layout {
+    display: block;
+    padding: 0;
+    max-width: none;
+  }
+
+  .subject-block + .subject-block {
+    margin-top: 18px;
+    break-before: page;
+  }
+
+  .subject-banner {
+    padding: 10px 14px;
+    margin-bottom: 12px;
+    break-after: avoid;
+    border-radius: 6px;
+  }
+
+  .subject-title {
+    font-size: 13pt;
+  }
+
+  .chapter {
+    margin-bottom: 14px;
+  }
+
+  .chapter-head {
+    margin-bottom: 8px;
+    padding-bottom: 3px;
+    break-after: avoid;
+  }
+
+  .chapter-title {
+    font-size: 11pt;
+  }
+
+  /* Single column in PDF for relaxed, comfortable line length */
+  .card-grid {
+    display: block;
+  }
+
+  .card {
+    display: block;
+    padding: 10px 13px;
+    margin-bottom: 10px;
+    border-radius: 6px;
+    border-color: #CBD5E1;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .card.hidden,
+  .chapter.hidden,
+  .subject-block.hidden {
+    display: block !important;
+  }
+
+  .card-head {
+    margin-bottom: 7px;
+    padding-bottom: 5px;
+  }
+
+  .card-title {
+    font-size: 10.2pt;
+  }
+
+  .item-list {
+    gap: 5px;
+  }
+
+  .item-list li {
+    margin-bottom: 3px;
+  }
+
+  table {
+    font-size: 9.2pt;
+    line-height: 1.5;
+  }
+
+  th, td {
+    padding: 5px 8px;
+  }
+
+  .card-note {
+    margin-top: 7px;
+    padding: 6px 9px;
+    font-size: 9pt;
+  }
+}
+</style>
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-inner">
+      <div>
+        <div class="hero-kicker">COMPUTER SCIENCE 408 · 考前纯硬背知识点清单（完善交互版）</div>
+        <h1>计算机考研 408 · 必背「纯硬背」速记手册</h1>
+        <p class="hero-desc">严格遵循“可由原理推导的绝不收录”原则，仅保留固定数字、国际标准、协议归属、端口号与高频口径陷阱。</p>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-box">
+          <div class="stat-val">4 科</div>
+          <div class="stat-lbl">DS · CO · OS · CN</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-val">25</div>
+          <div class="stat-lbl">专题记忆卡片</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-val">263</div>
+          <div class="stat-lbl">挖空自测考点</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="scope-strip">
+    <div class="scope-box">
+      <strong>筛选红线</strong>
+      <span>不含算法过程、复杂度证明、公式推导等可理解内容；专为考前冲刺与「填空遮罩模式」主动回忆设计，红字标出全部必背硬数字与关键词。</span>
+    </div>
+  </div>
+
+  <div class="toolbar-wrap no-print">
+    <div class="toolbar">
+      <div class="search-box">
+        <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input id="searchInput" type="search" placeholder="搜索考点：如 754 / 红黑树 / 端口 / 802.11 / Belady..." aria-label="搜索考点" />
+        <button id="clearSearch" class="clear-btn" type="button" aria-label="清空搜索">×</button>
+      </div>
+      <div class="filter-group" role="group" aria-label="科目筛选">
+        <button class="chip active" data-filter="all" type="button">全部</button>
+        <button class="chip" data-filter="ds" type="button">数据结构</button>
+        <button class="chip" data-filter="co" type="button">组成原理</button>
+        <button class="chip" data-filter="os" type="button">操作系统</button>
+        <button class="chip" data-filter="cn" type="button">计算机网络</button>
+        <button class="chip" data-filter="陷阱" type="button">高频陷阱</button>
+      </div>
+      <div class="action-group">
+        <button id="recallToggle" class="btn btn-recall" type="button">填空背诵模式</button>
+        <a class="btn" href="./408必背纯硬背知识点清单.pdf" download="408必背纯硬背知识点清单.pdf">下载 PDF</a>
+        <button id="printBtn" class="btn btn-print" type="button">打印 / 导出 PDF</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="recall-banner no-print">
+    <div class="recall-banner-inner">
+      <span><strong>填空背诵模式已开启：</strong>所有核心数字、标准名与端口已遮罩，点击任意色块即可揭晓或重新隐藏。</span>
+      <button id="revealAllBtn" class="btn" type="button">全部揭晓 / 全部重遮</button>
+    </div>
+  </div>
+
+  <div class="layout">
+    <aside class="sidebar no-print" aria-label="目录">
+      <div class="sidebar-title">科目与模块导航</div>
+      <div class="toc-group toc-ds">
+    <a class="toc-subject" href="#ds">一、数据结构（偏重人为定义与口径约定）</a>
+    <ul class="toc-list"><li><a class="toc-link" href="#ds-1" data-target="ds-1"><span class="toc-num">模块 1</span>教材标准约定与概念口径</a></li><li><a class="toc-link" href="#ds-2" data-target="ds-2"><span class="toc-num">模块 2</span>红黑树、B 树、B+ 树与散列硬规定</a></li></ul></div><div class="toc-group toc-co">
+    <a class="toc-subject" href="#co">二、计算机组成原理（编码标准与硬件规格）</a>
+    <ul class="toc-list"><li><a class="toc-link" href="#co-1" data-target="co-1"><span class="toc-num">模块 1</span>数值编码、IEEE 754 与 C 语言类型规范</a></li><li><a class="toc-link" href="#co-2" data-target="co-2"><span class="toc-num">模块 2</span>存储系统、校验码与指令/总线/IO 硬件规定</a></li></ul></div><div class="toc-group toc-os">
+    <a class="toc-subject" href="#os">三、操作系统（运行权限、机制流派与文件系统）</a>
+    <ul class="toc-list"><li><a class="toc-link" href="#os-1" data-target="os-1"><span class="toc-num">模块 1</span>指令权限、进程线程与调度/死锁结论</a></li><li><a class="toc-link" href="#os-2" data-target="os-2"><span class="toc-num">模块 2</span>内存置换、磁盘调度与文件系统规定</a></li></ul></div><div class="toc-group toc-cn">
+    <a class="toc-subject" href="#cn">四、计算机网络（协议分层、端口、封装与常数全集）</a>
+    <ul class="toc-list"><li><a class="toc-link" href="#cn-1" data-target="cn-1"><span class="toc-num">模块 1</span>体系结构、协议归属与熟知端口号</a></li><li><a class="toc-link" href="#cn-2" data-target="cn-2"><span class="toc-num">模块 2</span>物理层、链路层（802.3 / 802.11）与滑动窗口常数</a></li><li><a class="toc-link" href="#cn-3" data-target="cn-3"><span class="toc-num">模块 3</span>网络层（IPv4/IPv6/ICMP/路由/SDN）硬规范</a></li><li><a class="toc-link" href="#cn-4" data-target="cn-4"><span class="toc-num">模块 4</span>传输层（UDP / TCP）与应用层（DHCP / HTTP / DNS / 邮件）</a></li></ul></div>
+    </aside>
+    <main class="content">
+      <section class="subject-block subject-ds" id="ds">
+    <div class="subject-banner">
+      <div class="subject-badge">科目一 · 数据结构（重口径约定与结构铁律）</div>
+      <h2 class="subject-title">一、数据结构（偏重人为定义与口径约定）</h2>
+      <p class="subject-sub">仅保留无法推导的教材口径、红黑树/B树硬性界限、标志位定义与稳定性分类</p>
+    </div>
+    <section class="chapter" id="ds-1">
+      <div class="chapter-head">
+        <span class="chapter-num">模块 1</span>
+        <h3 class="chapter-title">教材标准约定与概念口径</h3>
+      </div>
+      <div class="card-grid"><article class="card  card-ds" data-tags="ds,必背" data-search="严蔚敏教材基本约定（纯人为规定） 教材标准约定与概念口径 KMP next 数组下标约定 ：串位序默认从 1 开始时， next[1] = 0 、 next[2] = 1 ；若代码下标从 0 开始，则 next[0] = -1 。 空串 vs 空格串 ：空串长度为 0 ；空格串长度为所含 空格字符的个数 （不为空串）。 二维数组存储顺序 ：C/408 教材默认 按行优先 存储。 树的层数与高度口径 ：严蔚敏教材默认 根结点为第 1 层 ，空树高度为 0 ，单结点树高度为 1 。 二叉树 vs 度为 2 的树 ：二叉树可以为空且 严格区分左右子树 ；度为 2 的树 至少有 3 个结点 （必含 1 个度为 2 结点）且 不区分左右 。 ">
+        <header class="card-head">
+          <h4 class="card-title">严蔚敏教材基本约定（纯人为规定）</h4>
+          <div class="card-tags"><span class="tag tag-core">必背</span></div>
+        </header>
+        <div class="card-body"><ul class="item-list"><li><strong>KMP <code>next</code> 数组下标约定</strong>：串位序默认从 <span class="blank">1</span> 开始时，<code>next[1] = <span class="blank">0</span></code>、<code>next[2] = <span class="blank">1</span></code>；若代码下标从 <span class="blank">0</span> 开始，则 <code>next[0] = <span class="blank">-1</span></code>。</li><li><strong>空串 vs 空格串</strong>：空串长度为 <span class="blank">0</span>；空格串长度为所含<span class="blank">空格字符的个数</span>（不为空串）。</li><li><strong>二维数组存储顺序</strong>：C/408 教材默认<span class="blank">按行优先</span>存储。</li><li><strong>树的层数与高度口径</strong>：严蔚敏教材默认<strong>根结点为第 <span class="blank">1</span> 层</strong>，空树高度为 <span class="blank">0</span>，单结点树高度为 <span class="blank">1</span>。</li><li><strong>二叉树 vs 度为 2 的树</strong>：二叉树可以为空且<strong>严格区分左右子树</strong>；度为 2 的树<strong>至少有 <span class="blank">3</span> 个结点</strong>（必含 1 个度为 2 结点）且<strong>不区分左右</strong>。</li></ul></div>
+        
+      </article><article class="card  card-ds" data-tags="ds,高频" data-search="树、森林、并查集与图论命名 教材标准约定与概念口径 线索二叉树标志位 ： ltag = 0 指 左孩子 ， ltag = 1 指 前驱 ； rtag = 0 指 右孩子 ， rtag = 1 指 后继 。 森林与二叉树遍历对应（左孩子右兄弟） ：森林先序 = 二叉树 先序 ；森林 中序 = 二叉树 中序 。 哈夫曼树定性结论 ：不存在度为 1 的结点；构造过程带权路径长度 WPL 唯一 ，但 树形不一定唯一 。 并查集双亲数组约定 ：根结点存放 负数 （绝对值常表集合元素个数，或固定为 -1），非根存父结点下标。 图论特殊命名 ： 简单图 = 无重复边且无自环； AOV 网 用 顶点 表示活动（拓扑排序）， AOE 网 用 边 表示活动（关键路径）。 ">
+        <header class="card-head">
+          <h4 class="card-title">树、森林、并查集与图论命名</h4>
+          <div class="card-tags"><span class="tag tag-hot">高频</span></div>
+        </header>
+        <div class="card-body"><ul class="item-list"><li><strong>线索二叉树标志位</strong>：<code>ltag = 0</code> 指<span class="blank">左孩子</span>，<code>ltag = 1</code> 指<span class="blank">前驱</span>；<code>rtag = 0</code> 指<span class="blank">右孩子</span>，<code>rtag = 1</code> 指<span class="blank">后继</span>。</li><li><strong>森林与二叉树遍历对应（左孩子右兄弟）</strong>：森林先序 = 二叉树<span class="blank">先序</span>；森林<strong>中序</strong> = 二叉树<span class="blank">中序</span>。</li><li><strong>哈夫曼树定性结论</strong>：不存在度为 <span class="blank">1</span> 的结点；构造过程带权路径长度 <strong>WPL 唯一</strong>，但<span class="blank">树形不一定唯一</span>。</li><li><strong>并查集双亲数组约定</strong>：根结点存放<span class="blank">负数</span>（绝对值常表集合元素个数，或固定为 -1），非根存父结点下标。</li><li><strong>图论特殊命名</strong>：<strong>简单图</strong> = 无重复边且无自环；<strong>AOV 网</strong>用<span class="blank">顶点</span>表示活动（拓扑排序），<strong>AOE 网</strong>用<span class="blank">边</span>表示活动（关键路径）。</li></ul></div>
+        
+      </article></div>
+    </section><section class="chapter" id="ds-2">
+      <div class="chapter-head">
+        <span class="chapter-num">模块 2</span>
+        <h3 class="chapter-title">红黑树、B 树、B+ 树与散列硬规定</h3>
+      </div>
+      <div class="card-grid"><article class="card  card-ds" data-tags="ds,必背,高频" data-search="红黑树（RBT）5 条定义与核心常数（408 新考纲） 红黑树、B 树、B+ 树与散列硬规定 五大性质（左根右、根叶黑、不红红、黑路同） ：① 结点非红即黑；② 根结点必为 黑 ；③ 外部叶结点（NULL）必为 黑 ；④ 不能有两个连续 红 结点 ；⑤ 任一结点到各叶结点路径含相同数目 黑结点 。 核心边界常数 ：从根到叶最长路径不超过最短路径的 2 倍；含 n 个内部结点的红黑树高度 h ≤ 2log 2 (n+1) 。 插入初始染色 ：新插入结点默认染为 红色 （若为根结点则染黑）。 ">
+        <header class="card-head">
+          <h4 class="card-title">红黑树（RBT）5 条定义与核心常数（408 新考纲）</h4>
+          <div class="card-tags"><span class="tag tag-core">必背</span><span class="tag tag-hot">高频</span></div>
+        </header>
+        <div class="card-body"><ul class="item-list"><li><strong>五大性质（左根右、根叶黑、不红红、黑路同）</strong>：① 结点非红即黑；② <strong>根结点必为<span class="blank">黑</span></strong>；③ <strong>外部叶结点（NULL）必为<span class="blank">黑</span></strong>；④ <strong>不能有两个连续<span class="blank">红</span>结点</strong>；⑤ 任一结点到各叶结点路径含相同数目<span class="blank">黑结点</span>。</li><li><strong>核心边界常数</strong>：从根到叶最长路径不超过最短路径的 <span class="blank">2</span> 倍；含 <em>n</em> 个内部结点的红黑树高度 <code>h ≤ <span class="blank">2log<sub>2</sub>(n+1)</span></code>。</li><li><strong>插入初始染色</strong>：新插入结点默认染为<span class="blank">红色</span>（若为根结点则染黑）。</li></ul></div>
+        
+      </article><article class="card  card-ds" data-tags="ds,高频" data-search="AVL 最小结点数、散列与外排序死记 红黑树、B 树、B+ 树与散列硬规定 高度为 h 的 AVL 树最少结点数 ： h=1→ 1 ， h=2→ 2 ， h=3→ 4 ， h=4→ 7 ， h=5→ 12 ， h=6→ 20 （递推 N h = N h-1 + N h-2 + 1 ）。 散列表开放定址法 ：装填因子 α ≤ 1 （拉链法可 &amp;gt; 1）； 线性探测法 易产生 聚集（堆积） 现象；删除元素只能做 逻辑删除标记 ，不能直接置空。 外部排序（败者树与置换-选择） ： k 路归并败者树内部结点存 败者索引 （ ls[0] 存最终胜者）；置换-选择排序生成初始顺串平均长度为内存工作区的 2 倍。 ">
+        <header class="card-head">
+          <h4 class="card-title">AVL 最小结点数、散列与外排序死记</h4>
+          <div class="card-tags"><span class="tag tag-hot">高频</span></div>
+        </header>
+        <div class="card-body"><ul class="item-list"><li><strong>高度为 h 的 AVL 树最少结点数</strong>：<code>h=1→<span class="blank">1</span></code>，<code>h=2→<span class="blank">2</span></code>，<code>h=3→<span class="blank">4</span></code>，<code>h=4→<span class="blank">7</span></code>，<code>h=5→<span class="blank">12</span></code>，<code>h=6→<span class="blank">20</span></code>（递推 <code>N<sub>h</sub> = N<sub>h-1</sub> + N<sub>h-2</sub> + 1</code>）。</li><li><strong>散列表开放定址法</strong>：装填因子 <code>α ≤ <span class="blank">1</span></code>（拉链法可 &gt; 1）；<strong>线性探测法</strong>易产生<span class="blank">聚集（堆积）</span>现象；删除元素只能做<span class="blank">逻辑删除标记</span>，不能直接置空。</li><li><strong>外部排序（败者树与置换-选择）</strong>：<em>k</em> 路归并败者树内部结点存<span class="blank">败者索引</span>（<code>ls[0]</code> 存最终胜者）；置换-选择排序生成初始顺串平均长度为内存工作区的 <span class="blank">2</span> 倍。</li></ul></div>
+        
+      </article><article class="card card-wide card-ds" data-tags="ds,必背,陷阱" data-search="m 阶 B 树与 m 阶 B+ 树硬性规定对照（408 口径） 红黑树、B 树、B+ 树与散列硬规定 分支数 vs 关键字数 分支数 = 关键字数 + 1 分支数 = 关键字数 非叶根结点最少分支 至少 2 棵子树（ 1 个关键字） 至少 2 棵子树（ 2 个关键字） 其他非叶结点最少分支 至少 ⌈m/2⌉ 棵子树（ ⌈m/2⌉ - 1 个关键字） 至少 ⌈m/2⌉ 棵子树 关键字与查找路径 关键字分布于所有内部结点，命中即止 所有关键字都在叶结点 ，非叶仅存索引（子树最大关键字），必走到最底层 失败结点 / 叶子链表 失败结点全在最底层（不算入严蔚敏口径树高） 叶结点通过指针连成有序链表，支持根出发与头指针顺序双查找 ">
+        <header class="card-head">
+          <h4 class="card-title">m 阶 B 树与 m 阶 B+ 树硬性规定对照（408 口径）</h4>
+          <div class="card-tags"><span class="tag tag-core">必背</span><span class="tag tag-trap">陷阱</span></div>
+        </header>
+        <div class="card-body"><div class="table-wrap"><table><thead><tr><th>对比项</th><th>m 阶 B 树</th><th>m 阶 B+ 树</th></tr></thead><tbody><tr><td><strong>分支数 vs 关键字数</strong></td><td>分支数 = 关键字数 <span class="blank">+ 1</span></td><td>分支数 <span class="blank">=</span> 关键字数</td></tr><tr><td><strong>非叶根结点最少分支</strong></td><td>至少 <span class="blank">2</span> 棵子树（<span class="blank">1</span> 个关键字）</td><td>至少 <span class="blank">2</span> 棵子树（<span class="blank">2</span> 个关键字）</td></tr><tr><td><strong>其他非叶结点最少分支</strong></td><td>至少 <span class="blank">⌈m/2⌉</span> 棵子树（<code>⌈m/2⌉ - 1</code> 个关键字）</td><td>至少 <span class="blank">⌈m/2⌉</span> 棵子树</td></tr><tr><td><strong>关键字与查找路径</strong></td><td>关键字分布于所有内部结点，命中即止</td><td><strong>所有关键字都在叶结点</strong>，非叶仅存索引（子树最大关键字），必走到最底层</td></tr><tr><td><strong>失败结点 / 叶子链表</strong></td><td>失败结点全在最底层（不算入严蔚敏口径树高）</td><td>叶结点通过指针连成有序链表，支持根出发与头指针顺序双查找</td></tr></tbody></table></div></div>
+        
+      </article><article class="card card-wide card-ds" data-tags="ds,必背" data-search="内部排序稳定性与空间归类（秒选口诀） 红黑树、B 树、B+ 树与散列硬规定 稳定算法（插冒归基折半稳） ： 直接插入、折半插入、冒泡、二路归并、基数排序 。 不稳定算法（快选堆希不稳定） ： 快速排序、简单选择排序、堆排序、希尔排序 。 额外空间特例 ：堆排序空间复杂度 O(1) ；快排平均 O(log 2 n) 、最坏 O(n) ；二路归并 O(n) ；基数排序 O(r) 。 ">
+        <header class="card-head">
+          <h4 class="card-title">内部排序稳定性与空间归类（秒选口诀）</h4>
+          <div class="card-tags"><span class="tag tag-core">必背</span></div>
+        </header>
+        <div class="card-body"><ul class="item-list"><li><strong>稳定算法（插冒归基折半稳）</strong>：<span class="blank">直接插入、折半插入、冒泡、二路归并、基数排序</span>。</li><li><strong>不稳定算法（快选堆希不稳定）</strong>：<span class="blank">快速排序、简单选择排序、堆排序、希尔排序</span>。</li><li><strong>额外空间特例</strong>：堆排序空间复杂度 <span class="blank">O(1)</span>；快排平均 <span class="blank">O(log<sub>2</sub>n)</span>、最坏 <span class="blank">O(n)</span>；二路归并 <span class="blank">O(n)</span>；基数排序 <span class="blank">O(r)</span>。</li></ul></div>
+        
+      </article></div>
+    </section>
+  </section><section class="subject-block subject-co" id="co">
+    <div class="subject-banner">
+      <div class="subject-badge">科目二 · 计算机组成原理（标准编码、硬件规格与指令异常）</div>
+      <h2 class="subject-title">二、计算机组成原理（编码标准与硬件规格）</h2>
+      <p class="subject-sub">重点收录 ASCII、IEEE 754 偏置与特殊值、C 语言字长/隐式转换、Flash/DRAM、异常分类与总线规则</p>
+    </div>
+    <section class="chapter" id="co-1">
+      <div class="chapter-head">
+        <span class="chapter-num">模块 1</span>
+        <h3 class="chapter-title">数值编码、IEEE 754 与 C 语言类型规范</h3>
+      </div>
+      <div class="card-grid"><article class="card  card-co" data-tags="co,必背" data-search="ASCII 码、补码极值与移码细节 数值编码、IEEE 754 与 C 语言类型规范 常用 ASCII 码值 ： '\0' = 0 ， '\n' = 10 ， '\r' = 13 ，空格 ' ' = 32 ( 0x20 )； '0' = 48 ( 0x30 )， 'A' = 65 ( 0x41 )， 'a' = 97 ( 0x61 )，大小写相差 32 。 n 位补码特殊值 ： [1000…0] 补 表示 -2 n-1 （该最小值取相反数仍为自身，发生溢出），补码无 -0 。 移码约定 ：标准移码偏置值为 2 n-1 （与补码仅 符号位相反 ）；而 IEEE 754 阶码偏置为 2 n-1 - 1 （127 / 1023），属于 移码变形 。 ">
+        <header class="card-head">
+          <h4 class="card-title">ASCII 码、补码极值与移码细节</h4>
+          <div class="card-tags"><span class="tag tag-core">必背</span></div>
+        </header>
+        <div class="card-body"><ul class="item-list"><li><strong>常用 ASCII 码值</strong>：<code>'\0'</code> = <span class="blank">0</span>，<code>'\n'</code> = <span class="blank">10</span>，<code>'\r'</code> = <span class="blank">13</span>，空格 <code>' '</code> = <span class="blank">32</span> (<code>0x20</code>)；<code>'0'</code> = <span class="blank">48</span> (<code>0x30</code>)，<code>'A'</code> = <span class="blank">65</span> (<code>0x41</code>)，<code>'a'</code> = <span class="blank">97</span> (<code>0x61</code>)，大小写相差 <span class="blank">32</span>。</li><li><strong>n 位补码特殊值</strong>：<code>[1000…0]<sub>补</sub></code> 表示 <span class="blank">-2<sup>n-1</sup></span>（该最小值取相反数仍为自身，发生溢出），补码无 <code>-0</code>。</li><li><strong>移码约定</strong>：标准移码偏置值为 <code>2<sup>n-1</sup></code>（与补码仅<strong>符号位相反</strong>）；而 IEEE 754 阶码偏置为 <code>2<sup>n-1</sup> - 1</code>（127 / 1023），属于<strong>移码变形</strong>。</li></ul></div>
+        
+      </article><article class="card  card-co" data-tags="co,必背,陷阱" data-search="x86 字长、C 语言字节数与大小端 数值编码、IEEE 754 与 C 语言类型规范 x86 历史遗留字长陷阱 ：无论在 32 位还是 64 位 x86 汇编语境， Byte = 8 位， Word （字）= 16 位 ， DWORD = 32 位， QWORD = 64 位。 C 语言字节数（408 基于 Linux 32/64 位 LP64） ： char = 1B ， short = 2B ， int = 4B ， float = 4B ， double = 8B ， long long = 8B ； long 与指针 32 位 4B 、64 位 8B 。 大小端模式 ： 大端 高有效字节存 低地址 （网络字节序、PowerPC）； 小端 低有效字节存 低地址 （ x86 、绝大多数现代 ARM）。 ">
+        <header class="card-head">
+          <h4 class="card-title">x86 字长、C 语言字节数与大小端</h4>
+          <div class="card-tags"><span class="tag tag-core">必背</span><span class="tag tag-trap">陷阱</span></div>
+        </header>
+        <div class="card-body"><ul class="item-list"><li><strong>x86 历史遗留字长陷阱</strong>：无论在 32 位还是 64 位 x86 汇编语境，<code>Byte</code> = 8 位，<strong><code>Word</code>（字）= <span class="blank">16</span> 位</strong>，<code>DWORD</code> = <span class="blank">32</span> 位，<code>QWORD</code> = <span class="blank">64</span> 位。</li><li><strong>C 语言字节数（408 基于 Linux 32/64 位 LP64）</strong>：<code>char</code>=<span class="blank">1B</span>，<code>short</code>=<span class="blank">2B</span>，<code>int</code>=<span class="blank">4B</span>，<code>float</code>=<span class="blank">4B</span>，<code>double</code>=<span class="blank">8B</span>，<code>long long</code>=<span class="blank">8B</span>；<code>long</code> 与指针 32 位 <span class="blank">4B</span>、64 位 <span class="blank">8B</span>。</li><li><strong>大小端模式</strong>：<strong>大端</strong>高有效字节存<span class="blank">低地址</span>（网络字节序、PowerPC）；<strong>小端</strong>低有效字节存<span class="blank">低地址</span>（<strong>x86</strong>、绝大多数现代 ARM）。</li></ul></div>
+        
+      </article><article class="card card-wide card-co" data-tags="co,必背,高频,陷阱" data-search="IEEE 754 浮点数硬规定（单/双精度 &amp; 特殊值） 数值编码、IEEE 754 与 C 语言类型规范 单精度 float （32 位） ： 1 位符号 + 8 位阶码 + 23 位尾数；偏置值 127 （不是 128！）；规格化阶码 1 ~ 254 （真值指数 -126 ~ +127 ）；最小正规格化数 2 -126 ，最小正非规格化数 2 -149 。 双精度 double （64 位） ： 1 位符号 + 11 位阶码 + 52 位尾数；偏置值 1023 ；规格化阶码 1 ~ 2046 （真值指数 -1022 ~ +1023 ）。 四大特殊值编码 ： ±0 = 阶码全 0 、尾数全 0 ； 非规格化数 = 阶码全 0 、尾数 不全为 0 （隐含位变 0. ，真值指数固定 -126 / -1022 ）； ±∞ = 阶码全 1 、尾数全 0 ； NaN = 阶码全 1 、尾数 不全为 0 。 默认舍入与类型转换 ：IEEE 754 默认采用 向偶数舍入 ；32 位 int → float 可能丢精度 （24 位有效尾数 &amp;lt; 31 位数值位），不溢出； int/float → double 均无精度损失。 C 语言混合运算陷阱：同字长有符号与无符号混合比较/运算时（如 -1 &lt; 0U），C 语言强制将有符号数转为无符号数！短转长时：先按原类型做符号扩展/零扩展到目标宽度，再按目标符号解释。">
+        <header class="card-head">
+          <h4 class="card-title">IEEE 754 浮点数硬规定（单/双精度 &amp; 特殊值）</h4>
+          <div class="card-tags"><span class="tag tag-core">必背</span><span class="tag tag-hot">高频</span></div>
+        </header>
+        <div class="card-body"><ul class="item-list"><li><strong>单精度 <code>float</code>（32 位）</strong>：<span class="blank">1</span> 位符号 + <span class="blank">8</span> 位阶码 + <span class="blank">23</span> 位尾数；偏置值 <span class="blank">127</span>（不是 128！）；规格化阶码 <span class="blank">1 ~ 254</span>（真值指数 <span class="blank">-126 ~ +127</span>）；最小正规格化数 <code>2<sup>-126</sup></code>，最小正非规格化数 <code><span class="blank">2<sup>-149</sup></span></code>。</li><li><strong>双精度 <code>double</code>（64 位）</strong>：<span class="blank">1</span> 位符号 + <span class="blank">11</span> 位阶码 + <span class="blank">52</span> 位尾数；偏置值 <span class="blank">1023</span>；规格化阶码 <span class="blank">1 ~ 2046</span>（真值指数 <span class="blank">-1022 ~ +1023</span>）。</li><li><strong>四大特殊值编码</strong>：<strong>±0</strong> = 阶码全 <code>0</code>、尾数全 <code>0</code>；<strong>非规格化数</strong> = 阶码全 <code>0</code>、尾数<span class="blank">不全为 0</span>（隐含位变 <code>0.</code>，真值指数固定 <span class="blank">-126 / -1022</span>）；<strong>±∞</strong> = 阶码全 <code>1</code>、尾数全 <code>0</code>；<strong>NaN</strong> = 阶码全 <code>1</code>、尾数<span class="blank">不全为 0</span>。</li><li><strong>默认舍入与类型转换</strong>：IEEE 754 默认采用<span class="blank">向偶数舍入</span>；32 位 <code>int → float</code> <span class="blank">可能丢精度</span>（24 位有效尾数 &lt; 31 位数值位），不溢出；<code>int/float → double</code> 均无精度损失。</li></ul></div>
+        <div class="card-note"><span class="note-badge">易错陷阱</span><span>C 语言混合运算陷阱：同字长有符号与无符号混合比较/运算时（如 -1 &lt; 0U），C 语言强制将有符号数转为无符号数！短转长时：先按原类型做符号扩展/零扩展到目标宽度，再按目标符号解释。</span></div>
+      </article></div>
+    </section><section class="chapter" id="co-2">
+      <div class="chapter-head">
+        <span class="chapter-num">模块 2</span>
+        <h3 class="chapter-title">存储系统、校验码与指令/总线/IO 硬件规定</h3>
+      </div>
+      <div class="card-grid"><article class="card  card-co" data-tags="co,高频" data-search="海明码、SRAM/DRAM、Flash 与 Cache/TLB 铁律 存储系统、校验码与指令/总线/IO 硬件规定 码距死记公式 ：检 e 位需 d ≥ e + 1 ；纠 t 位需 d ≥ 2t + 1 ；纠 t 检 e （ e ≥ t ）需 d ≥ t + e + 1 ；单纠错海明码最小码距为 3 （加全校验位扩展为 4 ，可纠 1 检 2）。 SRAM vs DRAM ：SRAM 为 6 管触发器 无需刷新 ；DRAM 为 1 管 1 电容 必须刷新 （典型周期 2ms ）、 破坏性读出 、采用 地址复用 （地址引脚减半）。 Flash（闪存 / SSD）铁律 ：读写以 页（Page） 为单位，擦除以 块（Block） 为单位； 不能直接覆盖写，写前必须先擦除 ；由 闪存翻译层（FTL） 负责地址映射与磨损均衡。 Cache 写策略与 TLB ： 写回法 必须设 脏位（Dirty bit） ；传统磁盘扇区默认 512B ； TLB 位于 MMU 内 ，408 常规查访顺序： 先查 TLB → 主存页表 → Cache → 主存 。 ">
+        <header class="card-head">
+          <h4 class="card-title">海明码、SRAM/DRAM、Flash 与 Cache/TLB 铁律</h4>
+          <div class="card-tags"><span class="tag tag-hot">高频</span></div>
+        </header>
+        <div class="card-body"><ul class="item-list"><li><strong>码距死记公式</strong>：检 <em>e</em> 位需 <code>d ≥ <span class="blank">e + 1</span></code>；纠 <em>t</em> 位需 <code>d ≥ <span class="blank">2t + 1</span></code>；纠 <em>t</em> 检 <em>e</em>（<em>e ≥ t</em>）需 <code>d ≥ <span class="blank">t + e + 1</span></code>；单纠错海明码最小码距为 <span class="blank">3</span>（加全校验位扩展为 <span class="blank">4</span>，可纠 1 检 2）。</li><li><strong>SRAM vs DRAM</strong>：SRAM 为 6 管触发器<strong>无需刷新</strong>；DRAM 为 1 管 1 电容<strong>必须刷新</strong>（典型周期 <span class="blank">2ms</span>）、<strong>破坏性读出</strong>、采用<strong>地址复用</strong>（地址引脚减半）。</li><li><strong>Flash（闪存 / SSD）铁律</strong>：读写以<strong><span class="blank">页（Page）</span></strong>为单位，擦除以<strong><span class="blank">块（Block）</span></strong>为单位；<strong>不能直接覆盖写，写前必须先擦除</strong>；由<span class="blank">闪存翻译层（FTL）</span>负责地址映射与磨损均衡。</li><li><strong>Cache 写策略与 TLB</strong>：<strong>写回法</strong>必须设<strong><span class="blank">脏位（Dirty bit）</span></strong>；传统磁盘扇区默认 <span class="blank">512B</span>；<strong>TLB 位于 MMU 内</strong>，408 常规查访顺序：<strong>先查 <span class="blank">TLB</span> → 主存页表 → <span class="blank">Cache</span> → 主存</strong>。</li></ul></div>
+        
+      </article><article class="card  card-co" data-tags="co,必背,高频" data-search="寻址方式、标志位、流水线冒险与 RISC/CISC 存储系统、校验码与指令/总线/IO 硬件规定 三大常用寻址特征 ： 相对寻址 EA=(PC)+A 用于转移与 程序浮动 ； 基址寻址 EA=(BR)+A 面向 操作系统 （解决重定位/扩大空间）； 变址寻址 EA=(IX)+A 面向 用户 （数组循环）。 标志位 CF vs OF ： CF 只判断 无符号数 加减溢出（进/借位）； OF 只判断 带符号数 加减溢出（ C n ⊕ C n-1 ）。 五级流水线 IF-ID-EX-MEM-WB 冒险 ： 结构冒险 （统一 Cache 冲突 → 分离指令/数据 Cache）； 数据冒险 （五级顺序流水线仅产生 RAW 写后读 → 旁路转发+气泡）； 控制冒险 （分支预测）。 RISC vs CISC &amp; x86 栈 ：RISC（MIPS/RISC-V）定长 32 位 ，仅 Load/Store 访存，硬布线控制为主；x86 栈向 低地址 增长（ PUSH 先减 ESP 再入栈， POP 先取再加）。 ">
+        <header class="card-head">
+          <h4 class="card-title">寻址方式、标志位、流水线冒险与 RISC/CISC</h4>
+          <div class="card-tags"><span class="tag tag-core">必背</span><span class="tag tag-hot">高频</span></div>
+        </header>
+        <div class="card-body"><ul class="item-list"><li><strong>三大常用寻址特征</strong>：<strong>相对寻址</strong> <code>EA=(PC)+A</code> 用于转移与<span class="blank">程序浮动</span>；<strong>基址寻址</strong> <code>EA=(BR)+A</code> 面向<span class="blank">操作系统</span>（解决重定位/扩大空间）；<strong>变址寻址</strong> <code>EA=(IX)+A</code> 面向<span class="blank">用户</span>（数组循环）。</li><li><strong>标志位 CF vs OF</strong>：<strong>CF</strong> 只判断<span class="blank">无符号数</span>加减溢出（进/借位）；<strong>OF</strong> 只判断<span class="blank">带符号数</span>加减溢出（<code>C<sub>n</sub> ⊕ C<sub>n-1</sub></code>）。</li><li><strong>五级流水线 <code>IF-ID-EX-MEM-WB</code> 冒险</strong>：<strong>结构冒险</strong>（统一 Cache 冲突 → 分离指令/数据 Cache）；<strong>数据冒险</strong>（五级顺序流水线仅产生 <strong>RAW 写后读</strong> → 旁路转发+气泡）；<strong>控制冒险</strong>（分支预测）。</li><li><strong>RISC vs CISC & x86 栈</strong>：RISC（MIPS/RISC-V）定长 <span class="blank">32 位</span>，仅 <code>Load/Store</code> 访存，硬布线控制为主；x86 栈向<strong><span class="blank">低地址</span></strong>增长（<code>PUSH</code> 先减 <code>ESP</code> 再入栈，<code>POP</code> 先取再加）。</li></ul></div>
+        
+      </article><article class="card card-wide card-co" data-tags="co,必背,陷阱" data-search="内部异常三大分类与总线 / DMA 规定（408 高频） 存储系统、校验码与指令/总线/IO 硬件规定 内部异常三大分类（返回地址必背！） ： 故障（Fault） 如缺页、除零、段越界，修复后 重新执行当前指令 ； 陷阱（Trap） 如系统调用、断点 int 3 ，返回后执行 下一条指令 ； 终止（Abort） 严重硬件错， 直接终止 不返回。 串行 vs 并行总线 ： USB、PCIe、SATA 均为 串行 总线（高速抗干扰）；PCI、ISA 为并行总线。 总线判优控制线数（n 个设备） ：链式查询 3 根（BS/BR/BG，对电路故障最敏感）；计数器定时查询约 ⌈log 2 n⌉ + 2 根；独立请求 2n + 1 根。 I/O 编址与多重中断 ： 独立编址 （x86）有专用 IN/OUT 指令，统一编址无；多重中断屏蔽字中 1 表示 屏蔽（不允许打断） ， 0 表示允许。 DMA 易错铁律 ：DMA 在 每个存取周期（总线周期） 结束后响应周期窃取； DMA 请求优先级高于 CPU ； 关中断不能屏蔽 DMA 周期窃取 （只能屏蔽 DMA 结束后的中断请求）。 ">
+        <header class="card-head">
+          <h4 class="card-title">内部异常三大分类与总线 / DMA 规定（408 高频）</h4>
+          <div class="card-tags"><span class="tag tag-core">必背</span><span class="tag tag-trap">陷阱</span></div>
+        </header>
+        <div class="card-body"><ul class="item-list"><li><strong>内部异常三大分类（返回地址必背！）</strong>：<strong>故障（Fault）</strong>如缺页、除零、段越界，修复后<span class="blank">重新执行当前指令</span>；<strong>陷阱（Trap）</strong>如系统调用、断点 <code>int 3</code>，返回后执行<span class="blank">下一条指令</span>；<strong>终止（Abort）</strong>严重硬件错，<span class="blank">直接终止</span>不返回。</li><li><strong>串行 vs 并行总线</strong>：<strong>USB、PCIe、SATA</strong> 均为<strong><span class="blank">串行</span></strong>总线（高速抗干扰）；PCI、ISA 为并行总线。</li><li><strong>总线判优控制线数（n 个设备）</strong>：链式查询 <span class="blank">3</span> 根（BS/BR/BG，对电路故障最敏感）；计数器定时查询约 <span class="blank">⌈log<sub>2</sub>n⌉ + 2</span> 根；独立请求 <span class="blank">2n + 1</span> 根。</li><li><strong>I/O 编址与多重中断</strong>：<strong>独立编址</strong>（x86）有专用 <code>IN/OUT</code> 指令，统一编址无；多重中断屏蔽字中 <code>1</code> 表示<strong><span class="blank">屏蔽（不允许打断）</span></strong>，<code>0</code> 表示允许。</li><li><strong>DMA 易错铁律</strong>：DMA 在<span class="blank">每个存取周期（总线周期）</span>结束后响应周期窃取；<strong>DMA 请求优先级高于 CPU</strong>；<strong>关中断不能屏蔽 DMA 周期窃取</strong>（只能屏蔽 DMA 结束后的中断请求）。</li></ul></div>
+        
+      </article></div>
+    </section>
+  </section><section class="subject-block subject-os" id="os">
+    <div class="subject-banner">
+      <div class="subject-badge">科目三 · 操作系统（权限、状态机制与文件规定）</div>
+      <h2 class="subject-title">三、操作系统（运行权限、机制流派与文件系统）</h2>
+      <p class="subject-sub">重点收录特权指令边界、线程对比、进程/调度/死锁/页面置换硬结论与 UNIX 文件管理规定</p>
+    </div>
+    <section class="chapter" id="os-1">
+      <div class="chapter-head">
+        <span class="chapter-num">模块 1</span>
+        <h3 class="chapter-title">指令权限、进程线程与调度/死锁结论</h3>
+      </div>
+      <div class="card-grid"><article class="card  card-os" data-tags="os,必背,陷阱,陷阱" data-search="特权指令、态切换与进程/线程铁律 指令权限、进程线程与调度/死锁结论 常见特权指令（仅核心态） ：I/O 指令、开关中断（ CLI/STI ）、改页表基址（ CR3 ）/刷新 TLB、修改 PSW、设置时钟、停机（ HLT ）。 状态切换唯一途径 ：用户态 → 核心态仅靠 中断 / 异常 / 陷入 （硬件完成）；核心态 → 用户态通过特权指令改 PSW（如 IRET ）。 进程状态不可直达路径 ： 阻塞态 ↛ 运行态 （必先变为就绪态）；“挂起”指映像换出到 外存 。 ULT（用户级）vs KLT（内核级）线程 ：ULT 切换不进内核，但一线程阻塞则 整个进程阻塞 且无法多核并行；KLT 支持多核并行但切换需进内核态开销大。 极大陷阱：访管 / 陷入指令（TRAP / int 0x80 / syscall）不是特权指令！它必须在用户态下主动执行以陷入内核请求服务。">
+        <header class="card-head">
+          <h4 class="card-title">特权指令、态切换与进程/线程铁律</h4>
+          <div class="card-tags"><span class="tag tag-core">必背</span><span class="tag tag-trap">陷阱</span></div>
+        </header>
+        <div class="card-body"><ul class="item-list"><li><strong>常见特权指令（仅核心态）</strong>：I/O 指令、开关中断（<code>CLI/STI</code>）、改页表基址（<code>CR3</code>）/刷新 TLB、修改 PSW、设置时钟、停机（<code>HLT</code>）。</li><li><strong>状态切换唯一途径</strong>：用户态 → 核心态仅靠<span class="blank">中断 / 异常 / 陷入</span>（硬件完成）；核心态 → 用户态通过特权指令改 PSW（如 <code>IRET</code>）。</li><li><strong>进程状态不可直达路径</strong>：<strong>阻塞态 ↛ 运行态</strong>（必先变为就绪态）；“挂起”指映像换出到<span class="blank">外存</span>。</li><li><strong>ULT（用户级）vs KLT（内核级）线程</strong>：ULT 切换不进内核，但一线程阻塞则<strong><span class="blank">整个进程阻塞</span></strong>且无法多核并行；KLT 支持多核并行但切换需进内核态开销大。</li></ul></div>
+        <div class="card-note"><span class="note-badge">易错陷阱</span><span>极大陷阱：访管 / 陷入指令（TRAP / int 0x80 / syscall）不是特权指令！它必须在用户态下主动执行以陷入内核请求服务。</span></div>
+      </article><article class="card  card-os" data-tags="os,高频" data-search="管程流派、调度饥饿与死锁规则 指令权限、进程线程与调度/死锁结论 管程（Monitor）三大唤醒流派 ： Hoare 唤醒者立即让出、被唤醒者立刻执行（用 if ）； Mesa 被唤醒者进就绪队列、唤醒者继续（必须用 while 重验）； Hansen 规定 signal 必须是过程体 最后一条语句 。 信号量物理意义 ： S &amp;lt; 0 时 |S| 表示 阻塞等待该资源的进程数 ； P/V 必须由关中断或硬件原子指令保证原子性。 调度饥饿与时间片极值 ： SJF/SPF、静态优先级 可能 饥饿 ，FCFS/RR/HRRN 不会；RR 时间片过大退化为 FCFS ，过小则切换开销剧增。 死锁四大必要条件与破坏 ：① 互斥；② 占有并等待（ 静态分配 破之）；③ 不剥夺；④ 循环等待（ 资源有序分配 破之）。 互斥条件不可破坏 （设备物理特性）。 ">
+        <header class="card-head">
+          <h4 class="card-title">管程流派、调度饥饿与死锁规则</h4>
+          <div class="card-tags"><span class="tag tag-hot">高频</span></div>
+        </header>
+        <div class="card-body"><ul class="item-list"><li><strong>管程（Monitor）三大唤醒流派</strong>：<strong>Hoare</strong> 唤醒者立即让出、被唤醒者立刻执行（用 <code>if</code>）；<strong>Mesa</strong> 被唤醒者进就绪队列、唤醒者继续（必须用 <code><span class="blank">while</span></code> 重验）；<strong>Hansen</strong> 规定 <code>signal</code> 必须是过程体<strong><span class="blank">最后一条语句</span></strong>。</li><li><strong>信号量物理意义</strong>：<code>S &lt; 0</code> 时 <code>|S|</code> 表示<span class="blank">阻塞等待该资源的进程数</span>；<code>P/V</code> 必须由关中断或硬件原子指令保证原子性。</li><li><strong>调度饥饿与时间片极值</strong>：<strong>SJF/SPF、静态优先级</strong>可能<span class="blank">饥饿</span>，FCFS/RR/HRRN 不会；RR 时间片过大退化为 <span class="blank">FCFS</span>，过小则切换开销剧增。</li><li><strong>死锁四大必要条件与破坏</strong>：① 互斥；② 占有并等待（<strong>静态分配</strong>破之）；③ 不剥夺；④ 循环等待（<strong>资源有序分配</strong>破之）。<strong>互斥条件不可破坏</strong>（设备物理特性）。</li></ul></div>
+        
+      </article></div>
+    </section><section class="chapter" id="os-2">
+      <div class="chapter-head">
+        <span class="chapter-num">模块 2</span>
+        <h3 class="chapter-title">内存置换、磁盘调度与文件系统规定</h3>
+      </div>
+      <div class="card-grid"><article class="card  card-os" data-tags="os,必背,高频" data-search="分区算法、分页分段、Belady 与抖动 内存置换、磁盘调度与文件系统规定 动态分区分配特点 ： 首次适应 通常最好最快； 最佳适应 最易产生大量 微小外部碎片 ； 邻近适应 高地址易出碎片； 最坏适应 最难留大空闲区。 分页 vs 分段本质 ：页是 物理 单位、大小固定、 一维 地址；段是 逻辑 单位、长度可变、 二维 地址（更利于共享与保护）。 Belady 异常 ：常见页面置换算法中， 只有 FIFO 会发生 Belady 异常；OPT、LRU、Clock 均不会。 抖动（颠簸）根本原因 ：分配物理块数小于 工作集大小 （并发度过高）； 更换页面置换算法不能解决抖动 ！ ">
+        <header class="card-head">
+          <h4 class="card-title">分区算法、分页分段、Belady 与抖动</h4>
+          <div class="card-tags"><span class="tag tag-core">必背</span><span class="tag tag-hot">高频</span></div>
+        </header>
+        <div class="card-body"><ul class="item-list"><li><strong>动态分区分配特点</strong>：<strong>首次适应</strong>通常最好最快；<strong>最佳适应</strong>最易产生大量<span class="blank">微小外部碎片</span>；<strong>邻近适应</strong>高地址易出碎片；<strong>最坏适应</strong>最难留大空闲区。</li><li><strong>分页 vs 分段本质</strong>：页是<span class="blank">物理</span>单位、大小固定、<strong>一维</strong>地址；段是<span class="blank">逻辑</span>单位、长度可变、<strong>二维</strong>地址（更利于共享与保护）。</li><li><strong>Belady 异常</strong>：常见页面置换算法中，<strong>只有 <span class="blank">FIFO</span></strong> 会发生 Belady 异常；OPT、LRU、Clock 均不会。</li><li><strong>抖动（颠簸）根本原因</strong>：分配物理块数小于<span class="blank">工作集大小</span>（并发度过高）；<strong>更换页面置换算法不能解决抖动</strong>！</li></ul></div>
+        
+      </article><article class="card  card-os" data-tags="os,必背" data-search="磁盘调度与 UNIX/Linux 文件系统规定 内存置换、磁盘调度与文件系统规定 磁盘调度易错 ：三部分耗时中 寻道时间 最大（平均旋转延迟为转半圈 1/(2r) ）； SSTF 可能饥饿 ； SCAN 抵端点折返， LOOK 到最远请求即折返；C-SCAN 单向服务。 标准文件描述符 ： 0 = stdin ， 1 = stdout ， 2 = stderr 。 fork() 与 open() 文件指针 ：父子进程共享 同一系统打开文件表项 （共享读写偏移量）；两次独立 open() 拥有各自独立偏移量。 硬链接 vs 软链接 ： 硬链接 共享同一 inode （计数 +1）， 不能跨文件系统、通常不能链目录 ； 软链接 有独立 inode ，存路径字符串，可跨文件系统与链目录，删原文件即失效。 SPOOLing 与缓冲池 ：输入/输出井在 磁盘 ，缓冲区在 内存 ；缓冲池三队列：空白 emq 、输入 inq 、输出 outq 。 UNIX 混合索引经典 13 项 ： 10 直接 + 1 一级 + 1 二级 + 1 三级 ，目录项仅存文件名 + inode 号（FCB 分离）。 ">
+        <header class="card-head">
+          <h4 class="card-title">磁盘调度与 UNIX/Linux 文件系统规定</h4>
+          <div class="card-tags"><span class="tag tag-core">必背</span></div>
+        </header>
+        <div class="card-body"><ul class="item-list"><li><strong>磁盘调度易错</strong>：三部分耗时中<span class="blank">寻道时间</span>最大（平均旋转延迟为转半圈 <code>1/(2r)</code>）；<strong>SSTF 可能饥饿</strong>；<strong>SCAN</strong> 抵端点折返，<strong>LOOK</strong> 到最远请求即折返；C-SCAN 单向服务。</li><li><strong>标准文件描述符</strong>：<code>0</code>=<span class="blank">stdin</span>，<code>1</code>=<span class="blank">stdout</span>，<code>2</code>=<span class="blank">stderr</span>。</li><li><strong><code>fork()</code> 与 <code>open()</code> 文件指针</strong>：父子进程共享<span class="blank">同一系统打开文件表项</span>（共享读写偏移量）；两次独立 <code>open()</code> 拥有各自独立偏移量。</li><li><strong>硬链接 vs 软链接</strong>：<strong>硬链接</strong>共享同一 <code>inode</code>（计数 +1），<span class="blank">不能跨文件系统、通常不能链目录</span>；<strong>软链接</strong>有独立 <code>inode</code>，存路径字符串，可跨文件系统与链目录，删原文件即失效。</li><li><strong>SPOOLing 与缓冲池</strong>：输入/输出井在<span class="blank">磁盘</span>，缓冲区在<span class="blank">内存</span>；缓冲池三队列：空白 <code>emq</code>、输入 <code>inq</code>、输出 <code>outq</code>。<strong>UNIX 混合索引经典 13 项</strong>：<span class="blank">10 直接 + 1 一级 + 1 二级 + 1 三级</span>，目录项仅存文件名 + inode 号（FCB 分离）。</li></ul></div>
+        
+      </article></div>
+    </section>
+  </section><section class="subject-block subject-cn" id="cn">
+    <div class="subject-banner">
+      <div class="subject-badge">科目四 · 计算机网络（最高密度纯硬背区）</div>
+      <h2 class="subject-title">四、计算机网络（协议分层、端口、封装与常数全集）</h2>
+      <p class="subject-sub">408 纯记忆占比最高科目：涵盖设备隔离、协议归属、0~1023 端口、802.3/802.11 常数、IP/TCP/HTTP 铁律</p>
+    </div>
+    <section class="chapter" id="cn-1">
+      <div class="chapter-head">
+        <span class="chapter-num">模块 1</span>
+        <h3 class="chapter-title">体系结构、协议归属与熟知端口号</h3>
+      </div>
+      <div class="card-grid"><article class="card card-wide card-cn" data-tags="cn,必背" data-search="各层 PDU 名称与互联设备域隔离结论 体系结构、协议归属与熟知端口号 各层 PDU 名称 ：物理层（ 比特 Bit ）→ 链路层（ 帧 Frame ）→ 网络层（ 分组/IP数据报 Packet ）→ 传输层（TCP 报文段 Segment / UDP 用户数据报 Datagram ）→ 应用层（ 报文 Message ）；物理层四大特性：机械、电气、功能、过程。 互联设备隔离结论 ： 物理层（中继器 / 集线器 Hub） → 不隔离冲突域，不隔离广播域 ； 链路层（网桥 / 二层交换机） → 隔离冲突域，不隔离广播域 （VLAN 可隔离广播域）； 网络层（路由器 / 三层交换机） → 既隔离冲突域，又隔离广播域 。 ">
+        <header class="card-head">
+          <h4 class="card-title">各层 PDU 名称与互联设备域隔离结论</h4>
+          <div class="card-tags"><span class="tag tag-core">必背</span></div>
+        </header>
+        <div class="card-body"><ul class="item-list"><li><strong>各层 PDU 名称</strong>：物理层（<span class="blank">比特 Bit</span>）→ 链路层（<span class="blank">帧 Frame</span>）→ 网络层（<span class="blank">分组/IP数据报 Packet</span>）→ 传输层（TCP <span class="blank">报文段 Segment</span> / UDP <span class="blank">用户数据报 Datagram</span>）→ 应用层（<span class="blank">报文 Message</span>）；物理层四大特性：机械、电气、功能、过程。</li><li><strong>互联设备隔离结论</strong>：<strong>物理层（中继器 / 集线器 Hub）</strong>→ <span class="blank">不隔离冲突域，不隔离广播域</span>；<strong>链路层（网桥 / 二层交换机）</strong>→ <span class="blank">隔离冲突域，不隔离广播域</span>（VLAN 可隔离广播域）；<strong>网络层（路由器 / 三层交换机）</strong>→ <span class="blank">既隔离冲突域，又隔离广播域</span>。</li></ul></div>
+        
+      </article><article class="card card-wide card-cn" data-tags="cn,必背,陷阱" data-search="协议所属层次与底层封装（408 最大陷阱区！） 体系结构、协议归属与熟知端口号 RIP （距离向量路由） 应用层 封装在 UDP 中（端口 520 ） OSPF （链路状态路由） 网络层 直接封装在 IP 数据报中（协议号 89 ，不用 TCP/UDP！） BGP （路径向量路由） 应用层 封装在 TCP 中（端口 179 ） ARP / RARP 链/网之间 直接封装在 以太网帧 内（ARP EtherType = 0x0806 ） ICMP / IGMP 网络层 直接封装在 IP 数据报中（协议号：ICMP= 1 ，IGMP= 2 ） TCP / UDP 传输层 封装在 IP 中（协议号：TCP= 6 ，UDP= 17 ） HTTP/HTTPS/FTP/SMTP/POP3/IMAP/Telnet/SSH 应用层 均基于 TCP DNS / DHCP / SNMP / TFTP / QUIC(HTTP/3) 应用层 均基于 UDP （注：DNS 区域传送或响应 &amp;gt;512B 时用 TCP） ">
+        <header class="card-head">
+          <h4 class="card-title">协议所属层次与底层封装（408 最大陷阱区！）</h4>
+          <div class="card-tags"><span class="tag tag-core">必背</span><span class="tag tag-trap">陷阱</span></div>
+        </header>
+        <div class="card-body"><div class="table-wrap"><table><thead><tr><th>协议 / 类别</th><th>所属层次</th><th>底层封装方式 &amp; 关键编号</th></tr></thead><tbody><tr><td><strong>RIP</strong>（距离向量路由）</td><td><span class="blank">应用层</span></td><td>封装在 <strong>UDP</strong> 中（端口 <span class="blank">520</span>）</td></tr><tr><td><strong>OSPF</strong>（链路状态路由）</td><td><span class="blank">网络层</span></td><td>直接封装在 <strong>IP</strong> 数据报中（协议号 <span class="blank">89</span>，不用 TCP/UDP！）</td></tr><tr><td><strong>BGP</strong>（路径向量路由）</td><td><span class="blank">应用层</span></td><td>封装在 <strong>TCP</strong> 中（端口 <span class="blank">179</span>）</td></tr><tr><td><strong>ARP / RARP</strong></td><td>链/网之间</td><td>直接封装在<strong>以太网帧</strong>内（ARP EtherType = <code><span class="blank">0x0806</span></code>）</td></tr><tr><td><strong>ICMP / IGMP</strong></td><td>网络层</td><td>直接封装在 <strong>IP</strong> 数据报中（协议号：ICMP=<span class="blank">1</span>，IGMP=<span class="blank">2</span>）</td></tr><tr><td><strong>TCP / UDP</strong></td><td>传输层</td><td>封装在 <strong>IP</strong> 中（协议号：TCP=<span class="blank">6</span>，UDP=<span class="blank">17</span>）</td></tr><tr><td><strong>HTTP/HTTPS/FTP/SMTP/POP3/IMAP/Telnet/SSH</strong></td><td>应用层</td><td>均基于 <strong><span class="blank">TCP</span></strong></td></tr><tr><td><strong>DNS / DHCP / SNMP / TFTP / QUIC(HTTP/3)</strong></td><td>应用层</td><td>均基于 <strong><span class="blank">UDP</span></strong>（注：DNS 区域传送或响应 &gt;512B 时用 TCP）</td></tr></tbody></table></div></div>
+        
+      </article><article class="card card-wide card-cn" data-tags="cn,必背,高频" data-search="熟知端口号速查表（0 ~ 1023 核心必背） 体系结构、协议归属与熟知端口号 FTP 21 (控制) / 20 (数据) DHCP 67 (服务端) / 68 (客户端) SNMP 161 (代理) / 162 (Trap) SSH 22 TFTP 69 BGP 179 Telnet 23 HTTP 80 HTTPS 443 SMTP 25 POP3 110 RIP 520 DNS 53 IMAP 143 端口范围划分 熟知 0~1023 / 登记 1024~49151 / 动态 49152~65535 ">
+        <header class="card-head">
+          <h4 class="card-title">熟知端口号速查表（0 ~ 1023 核心必背）</h4>
+          <div class="card-tags"><span class="tag tag-core">必背</span><span class="tag tag-hot">高频</span></div>
+        </header>
+        <div class="card-body"><div class="table-wrap"><table><thead><tr><th>协议</th><th>端口号</th><th>协议</th><th>端口号</th><th>协议</th><th>端口号</th></tr></thead><tbody><tr><td><strong>FTP</strong></td><td><span class="blank">21</span>(控制) / <span class="blank">20</span>(数据)</td><td><strong>DHCP</strong></td><td><span class="blank">67</span>(服务端) / <span class="blank">68</span>(客户端)</td><td><strong>SNMP</strong></td><td><span class="blank">161</span>(代理) / <span class="blank">162</span>(Trap)</td></tr><tr><td><strong>SSH</strong></td><td><span class="blank">22</span></td><td><strong>TFTP</strong></td><td><span class="blank">69</span></td><td><strong>BGP</strong></td><td><span class="blank">179</span></td></tr><tr><td><strong>Telnet</strong></td><td><span class="blank">23</span></td><td><strong>HTTP</strong></td><td><span class="blank">80</span></td><td><strong>HTTPS</strong></td><td><span class="blank">443</span></td></tr><tr><td><strong>SMTP</strong></td><td><span class="blank">25</span></td><td><strong>POP3</strong></td><td><span class="blank">110</span></td><td><strong>RIP</strong></td><td><span class="blank">520</span></td></tr><tr><td><strong>DNS</strong></td><td><span class="blank">53</span></td><td><strong>IMAP</strong></td><td><span class="blank">143</span></td><td><em>端口范围划分</em></td><td>熟知 0~1023 / 登记 1024~49151 / 动态 49152~65535</td></tr></tbody></table></div></div>
+        
+      </article></div>
+    </section><section class="chapter" id="cn-2">
+      <div class="chapter-head">
+        <span class="chapter-num">模块 2</span>
+        <h3 class="chapter-title">物理层、链路层（802.3 / 802.11）与滑动窗口常数</h3>
+      </div>
+      <div class="card-grid"><article class="card  card-cn" data-tags="cn,必背,高频" data-search="信道极限、编码效率与滑动窗口上限 物理层、链路层（802.3 / 802.11）与滑动窗口常数 两大信道定理条件 ： 奈奎斯特 针对 无噪声 理想信道（ 2W·log 2 V ）； 香农 针对 有噪声 信道（ W·log 2 (1+S/N) ， dB = 10·log 10 (S/N) ，30dB → S/N=1000）。 编码效率 ： 曼彻斯特编码 波特率 = 2× 比特率（效率 50% ）； 4B/5B 、 8B/10B 效率均为 80% 。 PPP 协议常数 ：定界符 0x7E ，转义符 0x7D ；零比特填充每连续 5 个 1 插 1 个 0 ； 只检错不纠错，无序号无确认 （CRC 亦只检错不纠错）。 滑动窗口上限（n 位序号） ： 停等 W T =1, W R =1 ； GBN W T ≤ 2 n -1 , W R =1 ； SR W T ≤ 2 n-1 , W R ≤ 2 n-1 （满足 W T +W R ≤ 2 n 且 W R ≤ W T ）。 ">
+        <header class="card-head">
+          <h4 class="card-title">信道极限、编码效率与滑动窗口上限</h4>
+          <div class="card-tags"><span class="tag tag-core">必背</span><span class="tag tag-hot">高频</span></div>
+        </header>
+        <div class="card-body"><ul class="item-list"><li><strong>两大信道定理条件</strong>：<strong>奈奎斯特</strong>针对<span class="blank">无噪声</span>理想信道（<code>2W·log<sub>2</sub>V</code>）；<strong>香农</strong>针对<span class="blank">有噪声</span>信道（<code>W·log<sub>2</sub>(1+S/N)</code>，<code>dB = 10·log<sub>10</sub>(S/N)</code>，30dB → S/N=1000）。</li><li><strong>编码效率</strong>：<strong>曼彻斯特编码</strong>波特率 = <span class="blank">2×</span> 比特率（效率 <span class="blank">50%</span>）；<strong>4B/5B</strong>、<strong>8B/10B</strong> 效率均为 <span class="blank">80%</span>。</li><li><strong>PPP 协议常数</strong>：定界符 <code><span class="blank">0x7E</span></code>，转义符 <code><span class="blank">0x7D</span></code>；零比特填充每连续 <span class="blank">5</span> 个 <code>1</code> 插 1 个 <code>0</code>；<strong>只检错不纠错，无序号无确认</strong>（CRC 亦只检错不纠错）。</li><li><strong>滑动窗口上限（n 位序号）</strong>：<strong>停等</strong> <code>W<sub>T</sub>=1, W<sub>R</sub>=1</code>；<strong>GBN</strong> <code>W<sub>T</sub> ≤ <span class="blank">2<sup>n</sup>-1</span>, W<sub>R</sub>=1</code>；<strong>SR</strong> <code>W<sub>T</sub> ≤ <span class="blank">2<sup>n-1</sup></span>, W<sub>R</sub> ≤ <span class="blank">2<sup>n-1</sup></span></code>（满足 <code>W<sub>T</sub>+W<sub>R</sub> ≤ 2<sup>n</sup></code> 且 <code>W<sub>R</sub> ≤ W<sub>T</sub></code>）。</li></ul></div>
+        
+      </article><article class="card  card-cn" data-tags="cn,必背,高频" data-search="以太网（802.3）、VLAN 与 Wi-Fi（802.11）硬常数 物理层、链路层（802.3 / 802.11）与滑动窗口常数 以太网帧与 EtherType ：MAC 长 48 位（6B），广播 FF-FF-FF-FF-FF-FF ；首部 14B + FCS 4B = 18B （前导码+定界符 8B 不计入帧长）； 最小帧长 64B （数据 ≥ 46B）， MTU = 1500B （最大帧长 1518B ）。类型值： 0x0800 =IPv4， 0x0806 =ARP， 0x86DD =IPv6， 0x8100 =VLAN。 10Mbps 以太网与退避 ：争用期 51.2 μs （512 bit），最小帧间间隔 9.6 μs ；退避上限 k = min(重传次数, 10 ) ，连续 16 次失败丢弃报错。 全双工交换式以太网不使用 CSMA/CD ！ VLAN（802.1Q） ：插 4B 标签，VID 占 12 位（可用 4094 个），最大帧长变为 1522B 。 Wi-Fi（802.11） ：用 CSMA/CA （必发 ACK，RTS/CTS 防隐蔽站）；帧间间隔 SIFS &amp;lt; PIFS &amp;lt; DIFS ；MAC 帧最多含 4 个地址： Addr1=下一跳直接接收端(RA)，Addr2=上一跳发送端(TA)，Addr3=补充源/目的 。 ">
+        <header class="card-head">
+          <h4 class="card-title">以太网（802.3）、VLAN 与 Wi-Fi（802.11）硬常数</h4>
+          <div class="card-tags"><span class="tag tag-core">必背</span><span class="tag tag-hot">高频</span></div>
+        </header>
+        <div class="card-body"><ul class="item-list"><li><strong>以太网帧与 EtherType</strong>：MAC 长 <span class="blank">48</span> 位（6B），广播 <code>FF-FF-FF-FF-FF-FF</code>；首部 <span class="blank">14B</span> + FCS <span class="blank">4B</span> = <span class="blank">18B</span>（前导码+定界符 8B 不计入帧长）；<strong>最小帧长 <span class="blank">64B</span></strong>（数据 ≥ 46B），<strong>MTU = <span class="blank">1500B</span></strong>（最大帧长 <span class="blank">1518B</span>）。类型值：<code>0x0800</code>=IPv4，<code>0x0806</code>=ARP，<code>0x86DD</code>=IPv6，<code>0x8100</code>=VLAN。</li><li><strong>10Mbps 以太网与退避</strong>：争用期 <span class="blank">51.2 μs</span>（512 bit），最小帧间间隔 <span class="blank">9.6 μs</span>；退避上限 <code>k = min(重传次数, <span class="blank">10</span>)</code>，连续 <span class="blank">16</span> 次失败丢弃报错。<strong>全双工交换式以太网不使用 CSMA/CD</strong>！</li><li><strong>VLAN（802.1Q）</strong>：插 <span class="blank">4B</span> 标签，VID 占 <span class="blank">12</span> 位（可用 4094 个），最大帧长变为 <span class="blank">1522B</span>。</li><li><strong>Wi-Fi（802.11）</strong>：用 <strong>CSMA/CA</strong>（必发 ACK，RTS/CTS 防隐蔽站）；帧间间隔 <strong>SIFS &lt; PIFS &lt; DIFS</strong>；MAC 帧最多含 <span class="blank">4</span> 个地址：<strong>Addr1=下一跳直接接收端(RA)，Addr2=上一跳发送端(TA)，Addr3=补充源/目的</strong>。</li></ul></div>
+        
+      </article></div>
+    </section><section class="chapter" id="cn-3">
+      <div class="chapter-head">
+        <span class="chapter-num">模块 3</span>
+        <h3 class="chapter-title">网络层（IPv4/IPv6/ICMP/路由/SDN）硬规范</h3>
+      </div>
+      <div class="card-grid"><article class="card  card-cn" data-tags="cn,必背,高频" data-search="IPv4、IPv6、组播 MAC 与 ARP/NAT 常数 网络层（IPv4/IPv6/ICMP/路由/SDN）硬规范 IPv4 首部字段常数 ：固定 20B 、最大 60B ； 首部长度 单位 4B ， 总长度 单位 1B ， 片偏移 单位 8B （非最后一片数据长度必为 8 倍数）； MF=1 还有分片， DF=1 禁止分片；检验和 只检验首部 。 IPv4 分类、私有与特殊地址 ：A( 0 , 1~126 )、B( 10 , 128~191 )、C( 110 , 192~223 )、D多播( 1110 , 224~239 )、E( 1111 , 240~255)。私有： 10.0.0.0/8 、 172.16.0.0/12 、 192.168.0.0/16 。特殊： 127.0.0.0/8 环回、 169.254.0.0/16 DHCP 失败自配、 255.255.255.255 受限广播。 IPv6 硬常数 ：地址 128 位（16B），基本首部固定 40B ； 无首部检验和、中途路由器不分片 ；双冒号 :: 最多用 1 次；环回 ::1 。 组播 MAC、ARP 与 NAT ：D 类 IP 映射为 01-00-5E + IP 低 23 位 （32 个组播 IP 映到同一 MAC）；ARP 请求广播、响应单播 ，仅限同局域网；NAPT 同时改源 IP 与源端口。 ">
+        <header class="card-head">
+          <h4 class="card-title">IPv4、IPv6、组播 MAC 与 ARP/NAT 常数</h4>
+          <div class="card-tags"><span class="tag tag-core">必背</span><span class="tag tag-hot">高频</span></div>
+        </header>
+        <div class="card-body"><ul class="item-list"><li><strong>IPv4 首部字段常数</strong>：固定 <span class="blank">20B</span>、最大 <span class="blank">60B</span>；<strong>首部长度</strong>单位 <span class="blank">4B</span>，<strong>总长度</strong>单位 <span class="blank">1B</span>，<strong>片偏移</strong>单位 <span class="blank">8B</span>（非最后一片数据长度必为 8 倍数）；<strong>MF=1</strong> 还有分片，<strong>DF=1</strong> 禁止分片；检验和<strong>只检验首部</strong>。</li><li><strong>IPv4 分类、私有与特殊地址</strong>：A(<code>0</code>, <span class="blank">1~126</span>)、B(<code>10</code>, <span class="blank">128~191</span>)、C(<code>110</code>, <span class="blank">192~223</span>)、D多播(<code>1110</code>, <span class="blank">224~239</span>)、E(<code>1111</code>, 240~255)。私有：<code><span class="blank">10.0.0.0/8</span></code>、<code><span class="blank">172.16.0.0/12</span></code>、<code><span class="blank">192.168.0.0/16</span></code>。特殊：<code>127.0.0.0/8</code> 环回、<code>169.254.0.0/16</code> DHCP 失败自配、<code>255.255.255.255</code> 受限广播。</li><li><strong>IPv6 硬常数</strong>：地址 <span class="blank">128</span> 位（16B），基本首部固定 <span class="blank">40B</span>；<strong>无首部检验和、中途路由器不分片</strong>；双冒号 <code>::</code> 最多用 <span class="blank">1</span> 次；环回 <code>::1</code>。</li><li><strong>组播 MAC、ARP 与 NAT</strong>：D 类 IP 映射为 <code>01-00-5E</code> + IP <strong>低 <span class="blank">23</span> 位</strong>（32 个组播 IP 映到同一 MAC）；ARP <strong>请求广播、响应单播</strong>，仅限同局域网；NAPT 同时改源 IP 与源端口。</li></ul></div>
+        
+      </article><article class="card  card-cn" data-tags="cn,必背,陷阱" data-search="ICMP 规定与 RIP / OSPF / BGP / SDN 对比 网络层（IPv4/IPv6/ICMP/路由/SDN）硬规范 ICMP 5 种差错报文与工具 ：终点不可达、源站抑制、时间超过、参数问题、改变路由（重定向）。 Ping 用回送请求/回答； Traceroute 用 TTL 递增触发 时间超过 ，到达终点触发 终点不可达（端口不可达） 。 4 种不发 ICMP 差错报文的情况 ：① 对 ICMP 差错报文自身；② 对 非第一个分片 ；③ 对 多播（D类） ；④ 对特殊地址（如 127.0.0.0 、 0.0.0.0 ）。 三大路由协议定性对比 ： RIP （UDP 520，距离向量，和 相邻路由器 交换 整张路由表 ，最大跳数 15 、16 不可达，30s 周期发、180s 超时）； OSPF （IP 协议号 89，链路状态，向 全 AS 洪泛 相邻链路状态 ，主干 Area 0 ，30min 刷新）； BGP （TCP 179，路径向量）。 SDN（软件定义网络） ：控制与数据平面分离；南向接口协议常用 OpenFlow ；流表执行机制为“ 匹配 + 动作 ”（Match + Action）。 ">
+        <header class="card-head">
+          <h4 class="card-title">ICMP 规定与 RIP / OSPF / BGP / SDN 对比</h4>
+          <div class="card-tags"><span class="tag tag-core">必背</span><span class="tag tag-trap">陷阱</span></div>
+        </header>
+        <div class="card-body"><ul class="item-list"><li><strong>ICMP 5 种差错报文与工具</strong>：终点不可达、源站抑制、时间超过、参数问题、改变路由（重定向）。<strong>Ping</strong> 用回送请求/回答；<strong>Traceroute</strong> 用 TTL 递增触发<strong><span class="blank">时间超过</span></strong>，到达终点触发<strong><span class="blank">终点不可达（端口不可达）</span></strong>。</li><li><strong>4 种不发 ICMP 差错报文的情况</strong>：① 对 ICMP 差错报文自身；② 对<span class="blank">非第一个分片</span>；③ 对<span class="blank">多播（D类）</span>；④ 对特殊地址（如 <code>127.0.0.0</code>、<code>0.0.0.0</code>）。</li><li><strong>三大路由协议定性对比</strong>：<strong>RIP</strong>（UDP 520，距离向量，和<strong>相邻路由器</strong>交换<strong>整张路由表</strong>，最大跳数 <span class="blank">15</span>、16 不可达，30s 周期发、180s 超时）；<strong>OSPF</strong>（IP 协议号 89，链路状态，向<strong>全 AS</strong>洪泛<strong>相邻链路状态</strong>，主干 <span class="blank">Area 0</span>，30min 刷新）；<strong>BGP</strong>（TCP 179，路径向量）。</li><li><strong>SDN（软件定义网络）</strong>：控制与数据平面分离；南向接口协议常用 <strong><span class="blank">OpenFlow</span></strong>；流表执行机制为“<strong>匹配 + 动作</strong>”（Match + Action）。</li></ul></div>
+        
+      </article></div>
+    </section><section class="chapter" id="cn-4">
+      <div class="chapter-head">
+        <span class="chapter-num">模块 4</span>
+        <h3 class="chapter-title">传输层（UDP / TCP）与应用层（DHCP / HTTP / DNS / 邮件）</h3>
+      </div>
+      <div class="card-grid"><article class="card  card-cn" data-tags="cn,必背,高频" data-search="UDP / TCP 首部、序号消耗与拥塞控制铁律 传输层（UDP / TCP）与应用层（DHCP / HTTP / DNS / 邮件） UDP 常数 ：首部固定 8B ，伪首部 12B ，检验和 可选 （全 0 表示不检）。 TCP 常数与序号消耗 ：首部 20~60B （数据偏移单位 4B ），伪首部 12B ，检验和 强制 ； SYN 和 FIN 各消耗 1 个序号 ，纯 ACK 不消耗； TIME-WAIT 等 2MSL （主动关闭方进入）；IPv4 默认 MSS = 536B （以太网常见 1460B ）。 TCP 拥塞控制分叉（Reno 口径） ：发生 超时 → ssthresh = max(cwnd/2, 2) ， cwnd = 1 （回慢开始）；收到 3 个重复 ACK（快重传） → ssthresh = cwnd/2 ， cwnd = ssthresh （快恢复，直接进拥塞避免）。实际发送窗口 swnd = min(cwnd, rwnd) 。 ">
+        <header class="card-head">
+          <h4 class="card-title">UDP / TCP 首部、序号消耗与拥塞控制铁律</h4>
+          <div class="card-tags"><span class="tag tag-core">必背</span><span class="tag tag-hot">高频</span></div>
+        </header>
+        <div class="card-body"><ul class="item-list"><li><strong>UDP 常数</strong>：首部固定 <span class="blank">8B</span>，伪首部 <span class="blank">12B</span>，检验和<span class="blank">可选</span>（全 0 表示不检）。</li><li><strong>TCP 常数与序号消耗</strong>：首部 <span class="blank">20~60B</span>（数据偏移单位 <span class="blank">4B</span>），伪首部 <span class="blank">12B</span>，检验和<span class="blank">强制</span>；<strong><code>SYN</code> 和 <code>FIN</code> 各消耗 <span class="blank">1</span> 个序号</strong>，纯 <code>ACK</code> 不消耗；<code>TIME-WAIT</code> 等 <span class="blank">2MSL</span>（主动关闭方进入）；IPv4 默认 MSS = <span class="blank">536B</span>（以太网常见 <span class="blank">1460B</span>）。</li><li><strong>TCP 拥塞控制分叉（Reno 口径）</strong>：发生<strong>超时</strong> → <code>ssthresh = max(cwnd/2, 2)</code>，<code>cwnd = <span class="blank">1</span></code>（回慢开始）；收到 <strong>3 个重复 ACK（快重传）</strong> → <code>ssthresh = cwnd/2</code>，<code>cwnd = <span class="blank">ssthresh</span></code>（快恢复，直接进拥塞避免）。实际发送窗口 <code>swnd = min(cwnd, rwnd)</code>。</li></ul></div>
+        
+      </article><article class="card  card-cn" data-tags="cn,必背" data-search="DHCP、HTTP、DNS 与电子邮件协议常数 传输层（UDP / TCP）与应用层（DHCP / HTTP / DNS / 邮件） DHCP 四步（D-O-R-A） ： Discover → Offer → Request → ACK ；其中 Discover 和 Request 必须发广播 （源 0.0.0.0 → 目的 255.255.255.255 ）。 HTTP 高频状态码 ： 200 OK； 301 永久重定向； 302 临时重定向； 304 缓存未修改； 400 语法错； 401 未认证； 403 禁止访问； 404 未找到； 500 服务器错； 502 错误网关； 503 服务不可用； 504 网关超时。 HTTP 版本与方法/状态保持 ：1.0 非持续，1.1 持续，2.0 多路复用，3.0 基于 QUIC（UDP） ； GET 幂等参数在 URL， POST 非幂等数据在请求体， HEAD 只返回首部； Cookie 存客户端， Session 存服务端。 DNS 与邮件协议 ：主机到本地域名服务器一般用 递归 ，本地域名向外一般用 迭代 ；记录类型 A (IPv4)/ AAAA (IPv6)/ NS / CNAME / MX 。 SMTP 只管发（7 位 ASCII，非 ASCII 靠 MIME ）， POP3 / IMAP 管收（或浏览器 HTTP）。 ">
+        <header class="card-head">
+          <h4 class="card-title">DHCP、HTTP、DNS 与电子邮件协议常数</h4>
+          <div class="card-tags"><span class="tag tag-core">必背</span></div>
+        </header>
+        <div class="card-body"><ul class="item-list"><li><strong>DHCP 四步（D-O-R-A）</strong>：<code>Discover</code> → <code>Offer</code> → <code>Request</code> → <code>ACK</code>；其中 <strong><span class="blank">Discover 和 Request</span> 必须发广播</strong>（源 <code>0.0.0.0</code> → 目的 <code>255.255.255.255</code>）。</li><li><strong>HTTP 高频状态码</strong>：<span class="blank">200</span> OK；<span class="blank">301</span> 永久重定向；<span class="blank">302</span> 临时重定向；<span class="blank">304</span> 缓存未修改；<span class="blank">400</span> 语法错；<span class="blank">401</span> 未认证；<span class="blank">403</span> 禁止访问；<span class="blank">404</span> 未找到；<span class="blank">500</span> 服务器错；<span class="blank">502</span> 错误网关；<span class="blank">503</span> 服务不可用；<span class="blank">504</span> 网关超时。</li><li><strong>HTTP 版本与方法/状态保持</strong>：1.0 非持续，1.1 持续，2.0 多路复用，3.0 基于 <strong>QUIC（UDP）</strong>；<code>GET</code> 幂等参数在 URL，<code>POST</code> 非幂等数据在请求体，<code>HEAD</code> 只返回首部；<strong>Cookie</strong> 存客户端，<strong>Session</strong> 存服务端。</li><li><strong>DNS 与邮件协议</strong>：主机到本地域名服务器一般用<span class="blank">递归</span>，本地域名向外一般用<span class="blank">迭代</span>；记录类型 <code>A</code>(IPv4)/<code>AAAA</code>(IPv6)/<code>NS</code>/<code>CNAME</code>/<code>MX</code>。<strong>SMTP</strong> 只管发（7 位 ASCII，非 ASCII 靠 <strong>MIME</strong>），<strong>POP3 / IMAP</strong> 管收（或浏览器 HTTP）。</li></ul></div>
+        
+      </article></div>
+    </section>
+  </section>
+      <div id="emptyState" class="empty-state">
+        未找到匹配的考点卡片，试试搜索“754”、“红黑树”、“OSPF”或点击“全部”重置。
+      </div>
+      <p class="print-footer-note">计算机考研 408 必背「纯硬背」速记手册 · 祝高分上岸</p>
+    </main>
+  </div>
+
+<script>
+(() => {
+  const searchInput = document.getElementById('searchInput');
+  const clearBtn = document.getElementById('clearSearch');
+  const chips = Array.from(document.querySelectorAll('.chip'));
+  const cards = Array.from(document.querySelectorAll('.card'));
+  const chapters = Array.from(document.querySelectorAll('.chapter'));
+  const subjects = Array.from(document.querySelectorAll('.subject-block'));
+  const emptyState = document.getElementById('emptyState');
+  const recallToggle = document.getElementById('recallToggle');
+  const revealAllBtn = document.getElementById('revealAllBtn');
+  const printBtn = document.getElementById('printBtn');
+  const blanks = Array.from(document.querySelectorAll('.blank'));
+  const tocLinks = Array.from(document.querySelectorAll('.toc-link'));
+
+  let activeFilter = 'all';
+
+  function applyFilters() {
+    const q = searchInput.value.trim().toLowerCase();
+    clearBtn.classList.toggle('visible', q.length > 0);
+    let visibleCount = 0;
+
+    for (const card of cards) {
+      const tags = (card.dataset.tags || '').split(',');
+      const text = (card.dataset.search || '').toLowerCase();
+      const matchFilter = activeFilter === 'all' || tags.includes(activeFilter);
+      const matchQuery = !q || text.includes(q);
+      const show = matchFilter && matchQuery;
+      card.classList.toggle('hidden', !show);
+      if (show) visibleCount += 1;
+    }
+
+    for (const ch of chapters) {
+      ch.classList.toggle('hidden', ch.querySelector('.card:not(.hidden)') === null);
+    }
+
+    for (const sub of subjects) {
+      sub.classList.toggle('hidden', sub.querySelector('.chapter:not(.hidden)') === null);
+    }
+
+    emptyState.classList.toggle('visible', visibleCount === 0);
+  }
+
+  searchInput.addEventListener('input', applyFilters);
+  clearBtn.addEventListener('click', () => {
+    searchInput.value = '';
+    applyFilters();
+    searchInput.focus();
+  });
+
+  for (const chip of chips) {
+    chip.addEventListener('click', () => {
+      for (const c of chips) c.classList.remove('active');
+      chip.classList.add('active');
+      activeFilter = chip.dataset.filter;
+      applyFilters();
+    });
+  }
+
+  recallToggle.addEventListener('click', () => {
+    const active = document.body.classList.toggle('recall-mode');
+    recallToggle.classList.toggle('active', active);
+    recallToggle.textContent = active ? '退出填空模式' : '填空背诵模式';
+    if (!active) {
+      for (const b of blanks) b.classList.remove('revealed');
+    }
+  });
+
+  for (const b of blanks) {
+    b.addEventListener('click', () => {
+      if (document.body.classList.contains('recall-mode')) {
+        b.classList.toggle('revealed');
+      }
+    });
+  }
+
+  let allRevealed = false;
+  revealAllBtn.addEventListener('click', () => {
+    allRevealed = !allRevealed;
+    for (const b of blanks) {
+      b.classList.toggle('revealed', allRevealed);
+    }
+  });
+
+  printBtn.addEventListener('click', () => window.print());
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) {
+          const id = entry.target.id;
+          for (const link of tocLinks) {
+            link.classList.toggle('active', link.dataset.target === id);
+          }
+        }
+      }
+    },
+    { rootMargin: '-80px 0px -70% 0px', threshold: 0.01 }
+  );
+  for (const ch of chapters) observer.observe(ch);
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === '/' && document.activeElement !== searchInput) {
+      e.preventDefault();
+      searchInput.focus();
+    }
+  });
+})();
+</script>
+</body>
+</html>
